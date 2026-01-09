@@ -1,14 +1,14 @@
 # Risk Infrastructure Solution for GMO
 
-A comprehensive proposal for enhanced credit decisioning and risk management of the wholesale NBFI portfolio in India.
+A comprehensive proposal for enhanced credit decisioning and risk management of the wholesale originator portfolio in India.
 
 ## 🌍 Overview
 
-This proposal outlines an 8-step workflow designed specifically for GMO to assess, monitor, and manage NBFI partnerships effectively using Kaleidofin's advanced risk infrastructure platform.
+This proposal outlines an 8-step workflow designed specifically for GMO to assess, monitor, and manage originator partnerships effectively using Kaleidofin's advanced risk infrastructure platform.
 
 ## 🏗️ Key Features
 
-### 1. NBFI Assessment
+### 1. Originator Assessment
 Upload and analyze multi-year audited financials with automated spreading and financial scoring.
 
 ### 2. Loan Book Assessment
@@ -30,7 +30,7 @@ Automated calculation and benchmarking of covenant ratios.
 Early warning system for potential covenant breaches.
 
 ### 8. Risk Monitoring Dashboard
-Comprehensive portfolio performance tracking at transaction, NBFI, and portfolio levels.
+Comprehensive portfolio performance tracking at transaction, originator, and portfolio levels.
 
 ## 💡 Technology Stack
 
