@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Infrastructure Proposal for GMO</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        /* Helper class for the illustrative mockups */
+        .mockup-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* Simple slider track */
+        .slider-track {
+            height: 6px;
+            border-radius: 3px;
+            background-color: #dbeafe; /* blue-100 */
+            width: 100%;
+            position: relative;
+        }
+        /* Simple slider range */
+        .slider-range {
+            height: 6px;
+            border-radius: 3px;
+            background-color: #2563eb; /* blue-600 */
+            position: absolute;
+        }
+        /* Simple slider thumb */
+        .slider-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #2563eb; /* blue-600 */
+            border: 2px solid white;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            position: absolute;
+            top: -6px;
+            transform: translateX(-50%);
+        }
+
+        /* Simple Donut Chart */
+        .donut-chart {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            position: relative;
+            background: conic-gradient(
+                #3b82f6 0% 30%,    /* blue-500 */
+                #10b981 30% 55%,  /* emerald-500 */
+                #6366f1 55% 80%,  /* indigo-500 */
+                #f59e0b 80% 100% /* amber-500 */
+            );
+        }
+        .donut-chart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Header removed as requested -->
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 lg:px-8 py-12 md:py-16">
+        
+        <!-- Page Title -->
+        <section class="text-center max-w-3xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-900 leading-tight">
+                Risk Infrastructure Solution for GMO
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600">
+                An overview of the proposed workflow for enhanced credit decisioning and risk management of the wholesale NBFI portfolio.
+            </p>
+        </section>
+
+        <!-- Introduction Section -->
+        <section class="max-w-4xl mx-auto mt-12 md:mt-16 bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Introduction to Kaleidofin</h2>
+            <p class="text-gray-700 leading-relaxed space-y-4">
+                Established in 2017, Kaleidofin is a fintech platform on a mission to build a digital ecosystem that ensures finance for everyone, everywhere. The platform comprises the credit health assessment tool ki score, middleware rails, and the risk management dashboard ki monitor. 
+            </p>
+            <p class="text-gray-700 leading-relaxed mt-4">
+                Kaleidofin collaborates with a diverse range of partners including Non-Banking Financial Institutions (NBFIs), Banks, and Development Finance Institutions (DFIs). Together, we are reimagining banking for the financially underserved segments by providing tailored loan products for low-income customers and businesses that operate within the informal sector.
+            </p>
+        </section>
+
+        <!-- Steps Section -->
+        <section id="steps" class="mt-16 md:mt-24 space-y-20 md:space-y-28">
+
+            <!-- Helper function to create SVG icons -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+                <symbol id="icon-upload" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                </symbol>
+                <symbol id="icon-check" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </symbol>
+                <symbol id="icon-flag" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 01-1-1V6z" clip-rule="evenodd" />
+                </symbol>
+                <symbol id="icon-api" viewBox="0 0 20 20" fill="currentColor">
+                     <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 01-1.898-.632l4-12a1 1 0 011.265-.633zM5 10a1 1 0 011-1h3a1 1 0 110 2H6a1 1 0 01-1-1zm6 0a1 1 0 011-1h3a1 1 0 110 2h-3a1 1 0 01-1-1z" clip-rule="evenodd" />
+                </symbol>
+                 <symbol id="icon-sftp" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M2 3a1 1 0 011-1h14a1 1 0 011 1v1a1 1 0 01-1 1H3a1 1 0 01-1-1V3z" />
+                    <path fill-rule="evenodd" d="M3 7a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 11a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+                </symbol>
+                <symbol id="icon-time" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.414-1.415L11 9.586V6z" clip-rule="evenodd" />
+                </symbol>
+                <symbol id="icon-chart-line" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v10a1 1 0 102 0V6.414l2.293 2.293a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L9 5.586 6.707 3.293a1 1 0 00-1.414 0L3 5.586V3zm12.293 9.293a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L17 9.586l-2.293-2.293a1 1 0 00-1.414 1.414L15.586 11l-2.293 2.293z" clip-rule="evenodd" />
+                </symbol>
+            </svg>
+
+            <!-- Step 1: NBFI Assessment -->
+            <section class="flex flex-col md:flex-row items-start gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1 md:sticky md:top-28">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 1</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">NBFI Assessment</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        This initial step provides a portal for the GMO team to assess the financial health of a potential partner institution (NBFI). Users can upload multi-year audited financials, and the platform will automatically perform Balance Sheet, P&L, and Cashflow spreading. An automated report is generated, which includes key ratios and a proprietary financial score. The platform will flag any concerning trends or anomalous numbers that require further review. This summarised data can then be downloaded in a format compatible with GMO's internal credit note.
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full space-y-6">
+                    <!-- Card 1: Upload Portal -->
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">NBFI Assessment Portal</h4>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <button class="w-full bg-blue-600 text-white font-medium py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                Upload Audited Financials
+                            </button>
+                            <div class="space-y-3">
+                                <h5 class="font-medium text-sm text-gray-500">Uploaded Files</h5>
+                                <div class="p-3 bg-gray-100 rounded-lg flex justify-between items-center">
+                                    <span class="text-sm text-gray-700">India_MFI_Audited_2023.pdf</span>
+                                    <svg class="w-5 h-5 text-green-500"><use href="#icon-check"></use></svg>
+                                </div>
+                                <div class="p-3 bg-gray-100 rounded-lg flex justify-between items-center">
+                                    <span class="text-sm text-gray-700">India_MFI_Audited_2022.pdf</span>
+                                    <svg class="w-5 h-5 text-green-500"><use href="#icon-check"></use></svg>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-gray-200 space-y-3">
+                                <h5 class="font-medium text-sm text-gray-500">Automated Report</h5>
+                                <div class="flex gap-4">
+                                    <div class="flex-1 p-3 bg-green-50 border border-green-200 rounded-lg">
+                                        <span class="text-xs text-green-700">Financial Score</span>
+                                        <p class="font-semibold text-lg text-green-800">78 (Stable)</p>
+                                    </div>
+                                    <div class="flex-1 p-3 bg-red-50 border border-red-200 rounded-lg">
+                                        <span class="text-xs text-red-700">Flags</span>
+                                        <p class="font-semibold text-lg text-red-800">2 Concerns</p>
+                                    </div>
+                                </div>
+                                <button class="w-full text-center text-blue-600 font-medium text-sm py-2">Download Credit Note</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2: P&L Spreading -->
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Financial Spreading: P&L (MFI India)</h4>
+                        </div>
+                        <div class="p-6 overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase">
+                                    <tr>
+                                        <th class="py-2 pr-2">Metric (₹)</th>
+                                        <th class="py-2 px-2 text-right">2020</th>
+                                        <th class="py-2 px-2 text-right">2021</th>
+                                        <th class="py-2 px-2 text-right">2022</th>
+                                        <th class="py-2 px-2 text-right">2023</th>
+                                        <th class="py-2 pl-2 text-right">2024</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Interest Income</td>
+                                        <td class="py-2 px-2 text-right">100.0Cr</td>
+                                        <td class="py-2 px-2 text-right">120.0Cr</td>
+                                        <td class="py-2 px-2 text-right">140.0Cr</td>
+                                        <td class="py-2 px-2 text-right">165.0Cr</td>
+                                        <td class="py-2 pl-2 text-right">180.0Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Interest Expense</td>
+                                        <td class="py-2 px-2 text-right">40.0Cr</td>
+                                        <td class="py-2 px-2 text-right">45.0Cr</td>
+                                        <td class="py-2 px-2 text-right">50.0Cr</td>
+                                        <td class="py-2 px-2 text-right">55.0Cr</td>
+                                        <td class="py-2 pl-2 text-right">60.0Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Impairment Losses</td>
+                                        <td class="py-2 px-2 text-right">5.0Cr</td>
+                                        <td class="py-2 px-2 text-right">4.0Cr</td>
+                                        <td class="py-2 px-2 text-right">6.0Cr</td>
+                                        <td class="py-2 px-2 text-right bg-red-50 font-bold text-red-600">12.0Cr</td>
+                                        <td class="py-2 pl-2 text-right">8.0Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Operating Expenses</td>
+                                        <td class="py-2 px-2 text-right">30.0Cr</td>
+                                        <td class="py-2 px-2 text-right">32.0Cr</td>
+                                        <td class="py-2 px-2 text-right">35.0Cr</td>
+                                        <td class="py-2 px-2 text-right">38.0Cr</td>
+                                        <td class="py-2 pl-2 text-right">42.0Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Net Profit</td>
+                                        <td class="py-2 px-2 text-right">25.0Cr</td>
+                                        <td class="py-2 px-2 text-right">39.0Cr</td>
+                                        <td class="py-2 px-2 text-right">49.0Cr</td>
+                                        <td class="py-2 px-2 text-right">60.0Cr</td>
+                                        <td class="py-2 pl-2 text-right">70.0Cr</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Card 3: Balance Sheet Spreading -->
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Financial Spreading: Balance Sheet (MFI India)</h4>
+                        </div>
+                        <div class="p-6 overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase">
+                                    <tr>
+                                        <th class="py-2 pr-2">Metric (₹)</th>
+                                        <th class="py-2 px-2 text-right">2020</th>
+                                        <th class="py-2 px-2 text-right">2021</th>
+                                        <th class="py-2 px-2 text-right">2022</th>
+                                        <th class="py-2 px-2 text-right">2023</th>
+                                        <th class="py-2 pl-2 text-right">2024</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Gross Loan Portfolio</td>
+                                        <td class="py-2 px-2 text-right">800.0Cr</td>
+                                        <td class="py-2 px-2 text-right">900.0Cr</td>
+                                        <td class="py-2 px-2 text-right">1000Cr</td>
+                                        <td class="py-2 px-2 text-right">1100Cr</td>
+                                        <td class="py-2 pl-2 text-right">1200Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Total Assets</td>
+                                        <td class="py-2 px-2 text-right">1000Cr</td>
+                                        <td class="py-2 px-2 text-right">1100Cr</td>
+                                        <td class="py-2 px-2 text-right">1200Cr</td>
+                                        <td class="py-2 px-2 text-right">1300Cr</td>
+                                        <td class="py-2 pl-2 text-right">1400Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Total Liabilities</td>
+                                        <td class="py-2 px-2 text-right">800.0Cr</td>
+                                        <td class="py-2 px-2 text-right">850.0Cr</td>
+                                        <td class="py-2 px-2 text-right">900.0Cr</td>
+                                        <td class="py-2 px-2 text-right">950.0Cr</td>
+                                        <td class="py-2 pl-2 text-right">1000Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">Total Equity</td>
+                                        <td class="py-2 px-2 text-right">200.0Cr</td>
+                                        <td class="py-2 px-2 text-right">250.0Cr</td>
+                                        <td class="py-2 px-2 text-right">300.0Cr</td>
+                                        <td class="py-2 px-2 text-right">350.0Cr</td>
+                                        <td class="py-2 pl-2 text-right">400.0Cr</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-2 font-medium">PAR &gt; 30 Days (%)</td>
+                                        <td class="py-2 px-2 text-right">4.5%</td>
+                                        <td class="py-2 px-2 text-right">3.8%</td>
+                                        <td class="py-2 px-2 text-right">4.2%</td>
+                                        <td class="py-2 px-2 text-right bg-red-50 font-bold text-red-600">7.1%</td>
+                                        <td class="py-2 pl-2 text-right">5.0%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Loan Book Assessment -->
+            <section class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 2</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">Loan Book Assessment & Asset Selection</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Once an NBFI is assessed as suitable, the GMO user can upload the partner's full loan book. Every individual loan is then scored using the ki score model. The platform will make ki score and other key variables available as filters, allowing the GMO team to analyze the portfolio and select the most optimal pool of assets to hold as the fixed charge.
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full">
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Loan Book Asset Selection</h4>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- KI Score Range -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">KI Score Range (1-100, lower is better): <span class="font-bold text-blue-600">1 - 40</span></label>
+                                <div class="mt-2 relative">
+                                    <div class="slider-track">
+                                        <div class="slider-range" style="left: 0%; width: 40%;"></div>
+                                        <div class="slider-thumb" style="left: 0%;"></div>
+                                        <div class="slider-thumb" style="left: 40%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Loan Amount -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Loan Amount (₹): <span class="font-bold text-blue-600">50k - 2L</span></label>
+                                <div class="mt-2 relative">
+                                    <div class="slider-track">
+                                        <div class="slider-range" style="left: 20%; width: 60%;"></div>
+                                        <div class="slider-thumb" style="left: 20%;"></div>
+                                        <div class="slider-thumb" style="left: 80%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Residual Tenure -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Residual Tenure (Months): <span class="font-bold text-blue-600">6 - 24</span></label>
+                                <div class="mt-2 relative">
+                                    <div class="slider-track">
+                                        <div class="slider-range" style="left: 25%; width: 75%;"></div>
+                                        <div class="slider-thumb" style="left: 25%;"></div>
+                                        <div class="slider-thumb" style="left: 100%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Loan Interest Rate -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Loan Interest Rate (%): <span class="font-bold text-blue-600">18% - 30%</span></label>
+                                <div class="mt-2 relative">
+                                    <div class="slider-track">
+                                        <div class="slider-range" style="left: 30%; width: 40%;"></div>
+                                        <div class="slider-thumb" style="left: 30%;"></div>
+                                        <div class="slider-thumb" style="left: 70%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- States -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">States</label>
+                                <div class="mt-2 p-3 border border-gray-300 rounded-lg flex flex-wrap gap-2 bg-white">
+                                    <span class="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full flex items-center">Maharashtra <button class="ml-1 opacity-70 hover:opacity-100">&times;</button></span>
+                                    <span class="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full flex items-center">Karnataka <button class="ml-1 opacity-70 hover:opacity-100">&times;</button></span>
+                                    <span class="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full flex items-center">Tamil Nadu <button class="ml-1 opacity-70 hover:opacity-100">&times;</button></span>
+                                    <span class="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full flex items-center">Gujarat <button class="ml-1 opacity-70 hover:opacity-100">&times;</button></span>
+                                    <span class="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full flex items-center">Uttar Pradesh <button class="ml-1 opacity-70 hover:opacity-100">&times;</button></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Step 3: Centralised Setup -->
+            <section class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 3</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">Centralised Setup & Configuration</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        This foundational step enables GMO to establish a clear and consistent monitoring framework for each partner institution. The platform provides a configurable interface where GMO can define the complete list of documents required, submission frequency, and all financial and operational covenants from the loan agreement (e.g., CRAR > 15%, Net NPA < 3%).
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full">
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Covenant & Document Setup</h4>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- Covenant Setup -->
+                            <div>
+                                <h5 class="font-medium text-sm text-gray-500 mb-3">Define Covenants</h5>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-1/3 text-sm font-medium text-gray-700">CRAR</span>
+                                        <span class="text-sm text-gray-500">&gt;=</span>
+                                        <input type="text" value="15" class="w-1/4 p-2 border border-gray-300 rounded-md text-sm">
+                                        <span class="text-sm text-gray-500">%</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-1/3 text-sm font-medium text-gray-700">Net NPA</span>
+                                        <span class="text-sm text-gray-500">&lt;=</span>
+                                        <input type="text" value="3" class="w-1/4 p-2 border border-gray-300 rounded-md text-sm">
+                                        <span class="text-sm text-gray-500">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Document Setup -->
+                            <div class="pt-4 border-t border-gray-200">
+                                <h5 class="font-medium text-sm text-gray-500 mb-3">Define Document Requirements</h5>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-1/3 text-sm font-medium text-gray-700">MIS Portfolio Report</span>
+                                        <select class="w-1/2 p-2 border border-gray-300 rounded-md text-sm">
+                                            <option selected>Monthly</option>
+                                            <option>Quarterly</option>
+                                            <option>Annually</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-1/3 text-sm font-medium text-gray-700">Audited Financials</span>
+                                        <select class="w-1/2 p-2 border border-gray-300 rounded-md text-sm">
+                                            <option>Monthly</option>
+                                            <option>Quarterly</option>
+                                            <option selected>Annually</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="mt-4 w-full bg-blue-600 text-white font-medium py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                Save Configuration
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Performance Data Integration -->
+            <section class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 4</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">Performance Data Integration</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Once the covenants are set up for the transaction, the platform will establish integrations to receive ongoing performance data on the selected loans. Three flexible integration options will be provided:
+                        <ul class="list-none mt-2 text-gray-600 space-y-2">
+                            <li><b>API:</b> Preferred option, but requires the NBFI to be tech-savvy and integrate with our system for real-time data.</li>
+                            <li><b>SFTP:</b> A solid middle-ground for secure, automated batch file transfers.</li>
+                            <li><b>Manual Upload:</b> For NBFIs that cannot send data in an automated manner.</li>
+                        </ul>
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full">
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Data Integration Options</h4>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Option 1: API (Active) -->
+                            <div class="p-5 border-2 border-blue-500 bg-blue-50 rounded-lg flex items-center gap-4 ring-4 ring-blue-500/20">
+                                <svg class="w-8 h-8 text-blue-600 flex-shrink-0"><use href="#icon-api"></use></svg>
+                                <div>
+                                    <h5 class="font-semibold text-blue-800">Connect via API</h5>
+                                    <p class="text-sm text-blue-700">Real-time data exchange. (Active)</p>
+                                </div>
+                                <svg class="w-6 h-6 text-blue-600 ml-auto"><use href="#icon-check"></use></svg>
+                            </div>
+                            
+                            <!-- Option 2: SFTP -->
+                            <div class="p-5 border border-gray-300 bg-white rounded-lg flex items-center gap-4 cursor-pointer hover:border-gray-400">
+                                <svg class="w-8 h-8 text-gray-500 flex-shrink-0"><use href="#icon-sftp"></use></svg>
+                                <div>
+                                    <h5 class="font-semibold text-gray-700">Connect via SFTP</h5>
+                                    <p class="text-sm text-gray-500">Secure, automated batch file transfers.</p>
+                                </div>
+                            </div>
+
+                            <!-- Option 3: Manual Upload -->
+                            <div class="p-5 border border-gray-300 bg-white rounded-lg flex items-center gap-4 cursor-pointer hover:border-gray-400">
+                                <svg class="w-8 h-8 text-gray-500 flex-shrink-0"><use href="#icon-upload"></use></svg>
+                                <div>
+                                    <h5 class="font-semibold text-gray-700">Manual Upload Portal</h5>
+                                    <p class="text-sm text-gray-500">Upload formatted data files.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 5: Automated Document Management -->
+            <section class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 5</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">Automated Document Management</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        This step automates the tracking of compliance submissions. Partners are provided secure portal access to upload required documents. Each submission is time-stamped, and if a partner fails to submit a document on time, the system automatically triggers alerts to both GMO and the partner institution for timely follow-up.
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full">
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Document Submission Status</h4>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-3">
+                                <li class="p-4 bg-green-50 border border-green-200 rounded-lg flex justify-between items-center">
+                                    <div>
+                                        <span class="font-medium text-green-800">MIS Portfolio Report</span>
+                                        <span class="block text-sm text-green-700">Frequency: Monthly | Next Due: 01-Dec-2024</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-green-600">
+                                        <svg class="w-5 h-5"><use href="#icon-check"></use></svg>
+                                        <span class="text-sm font-medium">Submitted</span>
+                                    </div>
+                                </li>
+                                <li class="p-4 bg-yellow-50 border border-yellow-200 rounded-lg flex justify-between items-center">
+                                    <div>
+                                        <span class="font-medium text-yellow-800">Compliance Certificate</span>
+                                        <span class="block text-sm text-yellow-700">Frequency: Quarterly | Next Due: 31-Dec-2024</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-yellow-600">
+                                        <svg class="w-5 h-5"><use href="#icon-time"></use></svg>
+                                        <span class="text-sm font-medium">Pending</span>
+                                    </div>
+                                </li>
+                                <li class="p-4 bg-red-50 border border-red-200 rounded-lg flex justify-between items-center">
+                                    <div>
+                                        <span class="font-medium text-red-800">Unaudited Financials</span>
+                                        <span class="block text-sm text-red-700">Frequency: Quarterly | Due: 31-Oct-2024</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-red-600">
+                                        <svg class="w-5 h-5"><use href="#icon-flag"></use></svg>
+                                        <span class="text-sm font-medium">OVERDUE</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 6: Real-Time Covenant Benchmarking -->
+            <section class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 6</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">Real-Time Covenant Benchmarking</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        This pillar forms the core of the risk detection engine. Upon document submission, the platform's intelligent parsing engine extracts relevant data points and automatically calculates all specified covenant ratios. This removes the need for manual spreadsheet calculations, reducing errors and saving significant time. Automated breach alerts are sent immediately if any covenant is broken.
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full">
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Covenant Status: India MFI Ltd.</h4>
+                        </div>
+                        <div class="p-6">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase">
+                                    <tr>
+                                        <th class="py-2">Covenant</th>
+                                        <th class="py-2 text-center">Required</th>
+                                        <th class="py-2 text-center">Actual</th>
+                                        <th class="py-2 text-right">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="py-3 font-medium">CRAR</td>
+                                        <td class="py-3 text-center">&gt;= 15.0%</td>
+                                        <td class="py-3 text-center font-semibold">15.2%</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-800">Compliant</span></td>
+                                    </tr>
+                                    <tr class="bg-red-50">
+                                        <td class="py-3 font-medium">Net NPA</td>
+                                        <td class="py-3 text-center">&lt;= 3.0%</td>
+                                        <td class="py-3 text-center font-bold text-red-600">3.8%</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-800">BREACHED</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-medium">Collection Efficiency</td>
+                                        <td class="py-3 text-center">&gt;= 98.0%</td>
+                                        <td class="py-3 text-center font-semibold">98.2%</td>
+                                        <td class="py-3 text-right"><span class="px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-800">Compliant</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 7: Proactive Monitoring -->
+            <section class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 7</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">Proactive Monitoring & Early Warnings</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        The platform's intelligent parsing engine extracts relevant data points and automatically computes all specified covenant ratios. This eliminates manual spreadsheet-based calculations, minimizes errors, and saves significant processing time. The computed values are instantly benchmarked against the pre-defined covenant thresholds, with automated alerts for any breaches.
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full">
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
+                            <h4 class="font-semibold text-gray-700">Early Warning: CRAR Movement</h4>
+                            <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-800">Breach Predicted</span>
+                        </div>
+                        <div class="p-6">
+                            <!-- Enhanced Line Chart with Proper Axes -->
+                            <div class="w-full h-64 bg-white rounded-lg p-6 relative flex">
+                                <!-- Y-axis labels -->
+                                <div class="flex flex-col justify-between h-full pr-2 text-xs text-gray-500" style="width: 40px;">
+                                    <span>16.0</span>
+                                    <span>15.5</span>
+                                    <span>15.0</span>
+                                    <span>14.5</span>
+                                    <span>14.0</span>
+                                    <span>13.5</span>
+                                </div>
+                                <!-- Chart area -->
+                                <div class="flex-1 relative border-l-2 border-b-2 border-gray-300">
+                                    <!-- Grid lines -->
+                                    <div class="absolute inset-0">
+                                        <div class="absolute w-full border-t border-gray-200" style="top: 0%;"></div>
+                                        <div class="absolute w-full border-t border-gray-200" style="top: 20%;"></div>
+                                        <div class="absolute w-full border-t border-gray-200" style="top: 40%;"></div>
+                                        <div class="absolute w-full border-t border-gray-200" style="top: 60%;"></div>
+                                        <div class="absolute w-full border-t border-gray-200" style="top: 80%;"></div>
+                                    </div>
+                                    <!-- Red Dashed Threshold Line -->
+                                    <div class="absolute border-t-2 border-dashed border-red-400 w-full" style="top: 40%;">
+                                        <span class="text-xs text-red-600 font-medium absolute -top-5 right-2 bg-white px-1">Breach (15.0%)</span>
+                                    </div>
+                                    <!-- SVG for data lines -->
+                                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1000 250" preserveAspectRatio="none">
+                                        <!-- Green Line (Actuals) - starts high, trends down -->
+                                        <polyline 
+                                            points="0,20 80,25 160,22 240,20 320,18 400,30 480,40 560,48 640,55"
+                                            fill="none" 
+                                            stroke="#10b981" 
+                                            stroke-width="3"/>
+                                        <!-- Points for Actuals -->
+                                        <circle cx="0" cy="20" r="5" fill="#10b981"/>
+                                        <circle cx="80" cy="25" r="5" fill="#10b981"/>
+                                        <circle cx="160" cy="22" r="5" fill="#10b981"/>
+                                        <circle cx="240" cy="20" r="5" fill="#10b981"/>
+                                        <circle cx="320" cy="18" r="5" fill="#10b981"/>
+                                        <circle cx="400" cy="30" r="5" fill="#10b981"/>
+                                        <circle cx="480" cy="40" r="5" fill="#10b981"/>
+                                        <circle cx="560" cy="48" r="5" fill="#10b981"/>
+                                        <circle cx="640" cy="55" r="5" fill="#10b981"/>
+                                        
+                                        <!-- Blue Dashed Line (Estimates) - continues declining trend crossing threshold -->
+                                        <polyline 
+                                            points="640,55 720,110 800,140 880,165 1000,185"
+                                            fill="none" 
+                                            stroke="#3b82f6" 
+                                            stroke-width="3"
+                                            stroke-dasharray="8,5"/>
+                                        <!-- Points for Estimates -->
+                                        <circle cx="720" cy="110" r="5" fill="#3b82f6"/>
+                                        <circle cx="800" cy="140" r="5" fill="#3b82f6"/>
+                                        <circle cx="880" cy="165" r="5" fill="#3b82f6"/>
+                                        <circle cx="1000" cy="185" r="5" fill="#3b82f6"/>
+                                    </svg>
+                                    <!-- X-axis labels -->
+                                    <div class="absolute -bottom-6 w-full flex justify-between text-xs text-gray-500 px-1">
+                                        <span>Aug 24</span>
+                                        <span>Sep 24</span>
+                                        <span>Oct 24</span>
+                                        <span>Nov 24</span>
+                                        <span>Dec 24</span>
+                                        <span>Jan 25</span>
+                                        <span>Feb 25</span>
+                                        <span>Mar 25</span>
+                                        <span>Apr 25</span>
+                                        <span>May 25</span>
+                                        <span>Jun 25</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Legend -->
+                            <div class="flex justify-center gap-6 mt-8 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-4 h-0.5 bg-green-500"></div>
+                                    <span class="text-gray-600">Actuals</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-4 h-0.5 bg-blue-500 border-t-2 border-dashed border-blue-500" style="border-style: dashed;"></div>
+                                    <span class="text-gray-600">Estimates</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-4 h-0.5 bg-red-400 border-t-2 border-dashed border-red-400" style="border-style: dashed;"></div>
+                                    <span class="text-gray-600">Breach</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 8: Risk Monitoring Dashboard -->
+            <section class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+                <!-- Text Content -->
+                <div class="flex-1">
+                    <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">STEP 8</span>
+                    <h2 class="mt-3 text-2xl md:text-3xl font-bold text-gray-900">Risk Monitoring Dashboard</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        A monitoring dashboard will be enabled for GMO to observe the performance of the NBFI portfolios. This monitoring can be done at the transaction level, NBFI level, as well as the overall portfolio level. Key observations will be clearly highlighted, and analysis of the portfolio by composition, delinquency, and vintage will be provided. This will also help monitor NBFI performance across different states and track impact metrics.
+                    </p>
+                </div>
+                <!-- Illustration -->
+                <div class="flex-1 w-full">
+                    <div class="mockup-card">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <h4 class="font-semibold text-gray-700">Portfolio Performance Dashboard</h4>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- Stats -->
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="p-4 bg-gray-100 rounded-lg">
+                                    <span class="text-sm text-gray-600">Principal Outstanding</span>
+                                    <p class="text-xl font-semibold text-gray-900">₹955Cr</p>
+                                </div>
+                                <div class="p-4 bg-gray-100 rounded-lg">
+                                    <span class="text-sm text-gray-600">Collection Efficiency</span>
+                                    <p class="text-xl font-semibold text-green-600">98.2%</p>
+                                </div>
+                                <div class="p-4 bg-gray-100 rounded-lg">
+                                    <span class="text-sm text-gray-600">Live Loans</span>
+                                    <p class="text-xl font-semibold text-gray-900">9,450</p>
+                                </div>
+                            </div>
+                            <!-- Charts -->
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <div class="flex-1">
+                                    <h5 class="font-medium text-center text-gray-700 mb-3">POS by Loan Purpose</h5>
+                                    <div class="flex justify-center">
+                                        <div class="donut-chart"></div>
+                                    </div>
+                                    <!-- Legend -->
+                                    <div class="mt-3 text-xs space-y-1 text-center text-gray-600">
+                                        <span class="inline-flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-1"></span> Two-Wheeler</span>
+                                        <span class="inline-flex items-center ml-2"><span class="w-3 h-3 rounded-full bg-emerald-500 mr-1"></span> Agri-Finance</span>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-medium text-center text-gray-700 mb-3">POS by State</h5>
+                                    <div class="flex justify-center">
+                                        <div class="donut-chart" style="background: conic-gradient(#f59e0b 0% 40%, #10b981 40% 65%, #3b82f6 65% 85%, #6366f1 85% 100%);"></div>
+                                    </div>
+                                    <div class="mt-3 text-xs space-y-1 text-center text-gray-600">
+                                        <span class="inline-flex items-center"><span class="w-3 h-3 rounded-full bg-amber-500 mr-1"></span> Maharashtra</span>
+                                        <span class="inline-flex items-center ml-2"><span class="w-3 h-3 rounded-full bg-emerald-500 mr-1"></span> Karnataka</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16 md:mt-24">
+        <div class="container mx-auto px-4 lg:px-8 py-8 text-center text-gray-500 text-sm">
+            &copy; 2025 Kaleidofin. All rights reserved. This proposal is confidential.
+        </div>
+    </footer>
+
+</body>
+</html>
